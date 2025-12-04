@@ -1,0 +1,19 @@
+#Jobs, cada workflow tiene uno o varios jobs que se ejecutan en runners
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+# como estan al mismo nivel se ejecutan en paralelo a menos que le indiquemos dependencia con el atributo "needs"
+
+# para los runners yo tengo estas alternativas
+
+# - ubuntu-latest
+# - windows-latest
+# - macos-latest
+# - self-hosted (maquinas propias configuradas como runner)

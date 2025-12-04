@@ -1,0 +1,24 @@
+name: CI sample pipeline
+
+on:
+  push:
+    branches:  [ "main" ]
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout-repo
+        uses: actions/checkout@v6
+
+      - name: Setup nodejs
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+      
+      - name: Correr comando instalar dependencias
+        run: npm install
+
+      - name: run tests
+        run: npm test

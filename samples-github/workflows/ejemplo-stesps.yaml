@@ -1,0 +1,17 @@
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout-repo
+        uses: actions/checkout@v6   # indicamos el atributo "uses" para usar un "action" de la marketplace de github
+
+      - name: Setup nodejs
+        uses: actions/setup-node@v6    # indicamos el atributo "uses" para usar un "action" de la marketplace de github
+        with:
+          node-version: 20
+      
+      - name: Correr comando instalar dependencias
+        run: npm install            # en caso no usemos un "action" utilizar el atributo "run"
+
+      - name: run tests
+        run: npm test               # en caso no usemos un "action" utilizar el atributo "run"
